@@ -1,0 +1,9 @@
+build/
+work/
+transcript
+*.wlf
+*.vcd
+*.vvp
+modelsim.ini
+.DS_Store
+__MACOSX/

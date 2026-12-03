@@ -1,0 +1,81 @@
+===== tb_forwarding_unit =====
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module forwarding_mux declared here: rtl/forwarding_mux.v:2
+       :   -- module forwarding_unit declared here: rtl/forwarding_unit.v:5
+       :   -- module hazard_detection_unit declared here: rtl/hazard_detection_unit.v:4
+       :   -- module if_id_register declared here: rtl/if_id_register.v:3
+       :   -- module mips_source_usage declared here: rtl/mips_source_usage.v:3
+       :   -- module pc_register declared here: rtl/pc_register.v:3
+       :   -- module pipeline_control declared here: rtl/pipeline_control.v:5
+PASS No dependency / normal register values: A=00 B=00
+PASS EX/MEM forwarding to ALU A: A=10 B=00
+PASS MEM/WB forwarding to ALU B: A=00 B=01
+PASS EX/MEM wins over older MEM/WB: A=10 B=00
+PASS Two different forwarding sources at once: A=01 B=10
+PASS Never forward load address from EX/MEM: A=00 B=00
+PASS MEM/WB works when EX/MEM does not write: A=01 B=00
+PASS Register zero is never forwarded: A=00 B=00
+PASS tb_forwarding_unit: 8 checks
+tb/tb_forwarding_unit.sv:70: $finish called at 8000 (1ps)
+===== tb_hazard_detection_unit =====
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module forwarding_mux declared here: rtl/forwarding_mux.v:2
+       :   -- module forwarding_unit declared here: rtl/forwarding_unit.v:5
+       :   -- module hazard_detection_unit declared here: rtl/hazard_detection_unit.v:4
+       :   -- module if_id_register declared here: rtl/if_id_register.v:3
+       :   -- module mips_source_usage declared here: rtl/mips_source_usage.v:3
+       :   -- module pc_register declared here: rtl/pc_register.v:3
+       :   -- module pipeline_control declared here: rtl/pipeline_control.v:5
+PASS No load in EX means no stall: stall=0
+PASS LW R1 followed by ADD using R1 as rs: stall=1
+PASS LW R1 followed by ADD using R1 as rt: stall=1
+PASS Independent SUB does not stall: stall=0
+PASS ADDI has destination rt and must NOT false-stall: stall=0
+PASS LW destination rt must NOT false-stall: stall=0
+PASS SW consumes its rt value as store data: stall=1
+PASS BEQ consumes both register values: stall=1
+PASS NOP must not stall: stall=0
+PASS LW to register zero never produces stall: stall=0
+PASS tb_hazard_detection_unit: 10 checks
+tb/tb_hazard_detection_unit.sv:65: $finish called at 10000 (1ps)
+===== tb_pipeline_control =====
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module forwarding_mux declared here: rtl/forwarding_mux.v:2
+       :   -- module forwarding_unit declared here: rtl/forwarding_unit.v:5
+       :   -- module hazard_detection_unit declared here: rtl/hazard_detection_unit.v:4
+       :   -- module if_id_register declared here: rtl/if_id_register.v:3
+       :   -- module mips_source_usage declared here: rtl/mips_source_usage.v:3
+       :   -- module pc_register declared here: rtl/pc_register.v:3
+       :   -- module pipeline_control declared here: rtl/pipeline_control.v:5
+PASS Normal IF fetch and PC advance
+PASS Stall holds PC and IF/ID; bubbles ID/EX
+PASS Pipeline resumes after one cycle
+PASS Taken EX branch redirects PC and flushes IF/ID
+PASS Fetch instruction from branch target
+PASS Branch takes priority over simultaneous stall
+PASS tb_pipeline_control: 6 checks
+tb/tb_pipeline_control.sv:95: $finish called at 56000 (1ps)
+===== tb_dependency_paths =====
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module forwarding_mux declared here: rtl/forwarding_mux.v:2
+       :   -- module forwarding_unit declared here: rtl/forwarding_unit.v:5
+       :   -- module hazard_detection_unit declared here: rtl/hazard_detection_unit.v:4
+       :   -- module if_id_register declared here: rtl/if_id_register.v:3
+       :   -- module mips_source_usage declared here: rtl/mips_source_usage.v:3
+       :   -- module pc_register declared here: rtl/pc_register.v:3
+       :   -- module pipeline_control declared here: rtl/pipeline_control.v:5
+PASS RAW ADD->SUB: forwarded 30, SUB result 25
+PASS load-use hazard: PC/IFID held, ID/EX gets bubble
+PASS LW->ADD: forwarded loaded data 91, ADD result 100
+PASS store-data forwarding: data to store is 91
+PASS tb_dependency_paths: 4 checks
+tb/tb_dependency_paths.sv:66: $finish called at 4000 (1ps)
+All four testbenches passed (if no fatal/assertion occurred).
